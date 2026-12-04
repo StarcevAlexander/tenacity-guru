@@ -254,3 +254,24 @@ impl Retrying {
         }
     }
 }
+
+impl<T, E> Outcome<T, E> {
+    /// Whether the operation eventually succeeded.
+    pub fn is_success(&self) -> bool {
+        self.result.is_ok()
+    }
+
+    /// The number of failed attempts before success or exhaustion.
+    pub fn failures(&self) -> u32 {
+        self.attempts
+            .saturating_sub(if self.is_success() { 1 } else { 0 })
+    }
+}
+
+impl Retrying {
+    /// Псевдоним без ожиданий между попытками.
+    pub fn no_wait(mut self) -> Self {
+        self.wait = Wait::None;
+        self
+    }
+}

@@ -77,3 +77,21 @@ fn stop_after_delay_wins_over_attempts() {
     let outcome = retrying.call::<(), &str>(|| Err("loop"));
     assert!(matches!(outcome.result, Err(RetryError::Exhausted { .. })));
 }
+
+#[test]
+fn outcome_success_and_failures_counters() {
+    let mut retrying = Retrying::new()
+        .stop(Stop::AfterAttempts(3))
+        .wait(Wait::None);
+    let ok = retrying.call(|| Ok::<u32, &str>(1));
+    assert!(ok.is_success());
+    assert_eq!(ok.failures(), 0);
+
+    let failed = retrying.call::<(), &str>(|| Err("x"));
+    assert!(!failed.is_success());
+    assert_eq!(failed.failures(), 3);
+
+    let mut retrying = Retrying::new().stop(Stop::AfterAttempts(2)).no_wait();
+    let retried = retrying.call(|| Err::<(), &str>("y"));
+    assert_eq!(retried.failures(), 2);
+}
