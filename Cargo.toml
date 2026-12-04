@@ -1,6 +1,6 @@
 [package]
 name = "tenacity-guru"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 description = "Tenacity-style retrying for Rust - stop conditions, fixed/exponential/random waits with caps, retry predicates, reraise semantics, attempt history and totals with logical waits for deterministic tests. Zero dependencies."
 license = "MIT OR Apache-2.0"

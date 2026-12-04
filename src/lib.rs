@@ -1,9 +1,11 @@
+#![deny(missing_docs)]
+
 //! Tenacity-style retrying for Rust: retry strategies over an operation
 //! with stop conditions, wait policies, retry predicates, before/after
 //! hooks, attempt statistics and a manual sleep clock for deterministic
 //! tests. Zero dependencies.
 //!
-//! ```rust,ignore
+//! ```rust
 //! use tenacity_guru::{Retrying, Stop, Wait};
 //!
 //! let mut retrying = Retrying::new()

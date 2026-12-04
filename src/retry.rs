@@ -20,13 +20,21 @@ pub enum Wait {
     Fixed(u64),
     /// Exponential backoff from an initial delay, optionally capped.
     Exponential {
+        /// The delay before the first computed retry.
         initial_ms: u64,
+        /// The growth factor applied per attempt.
         multiplier: f64,
+        /// Upper cap on the computed delay.
         max_ms: Option<u64>,
     },
     /// Random delay between min and max (deterministic midpoint in the
     /// manual clock).
-    Random { min_ms: u64, max_ms: u64 },
+    Random {
+        /// The inclusive lower bound of the delay.
+        min_ms: u64,
+        /// The inclusive upper bound of the delay.
+        max_ms: u64,
+    },
     /// No wait.
     None,
 }
